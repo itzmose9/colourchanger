@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang= "en">
+    <head>
+    <meta charset="utf-8"/>
+    <meta name = "viewport" content="with=device-width, initial-scale=1.0"/>
+    <title>colour changer </title>
+
+    <style>
+    body{
+        height:100vh;
+        margin:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-family:Arial,sans-serif;
+        transition:background 0.5;
+    }
+    .box{
+        background: white;
+        padding:30px;
+        border-radius:20px;
+        text-align: center;
+        box-shadow:0 10px 30px rgba(0,0,0,0.2)
+    }
+
+    h1{
+        margin-bottom: 20px;
+    }
+    #colorcode{
+        font-size:25;
+        font-weight:bold;
+        margin:20px;
+    }
+    input{
+        width:80px;
+        height:50px;
+        border:none;
+        cursor:pointer;
+    }
+    button{
+        margin:10px;
+        padding:12px 20px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        background:#333;
+        color:white;
+        font-size: 16px;
+
+    }
+    button:hover{
+        background:#555;
+    }
+    </style>
+    </head>
+
+    <body>
+        <div class="box">
+            <h1> 🎨color changer</h1>
+
+            <input type="color" id="colorpicker"/>
+            <div id="colorcode">ffffff</div>
+            <button onclick="randomcolor()">Random color</button>
+            </div>
+
+            <script>
+                const picker =document.getElementById("colorpicker");
+                const colourcode=document.getElementById("colorcode");
+
+                //change background when color is picked
+
+                picker.addEventListener("input",function(){
+                    document.body.style.background=picker.value;
+
+                    colourcode.textcontent=picker.value;
+                });
+                //generate random colours
+                function randomcolor(){
+                    let letters ="0123456789ABCDEF"
+                    let color="#";
+                    for(let i = 0; i<6;i++){
+                        color+=letters[math.floor(math.random()*16)];
+
+                    }
+                    document.body.style.background=color;
+                    colourcode.textcontent = color;
+                    picker.value= color;
+                }
+                    
+                // start with a random color
+
+                randomColor();
+                </script>
+                <body>
+                </body>
+                <html>
+    
+        
+            
+            
